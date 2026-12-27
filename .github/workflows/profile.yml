@@ -1,9 +1,8 @@
 # Builds the profile panels with scripts/profile.py.
 #  - static panels (assets/*.svg): rebuilt and committed only when they change
 #    (for example after editing a text in scripts/profile.py)
-#  - live panel (signal.svg: contributions, streaks, repos, languages):
+#  - live panel (activity.svg and activity-m.svg):
 #    regenerated every 12 hours and published on the "output" branch
-# Replaces the old snake workflow: delete .github/workflows/snake.yml.
 
 name: profile
 
@@ -14,7 +13,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/profile.py"
+      - "scripts/**"
       - ".github/workflows/profile.yml"
 
 permissions:
